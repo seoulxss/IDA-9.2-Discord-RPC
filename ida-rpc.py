@@ -4,7 +4,28 @@ import ida_funcs
 import ida_name
 import ida_nalt
 import time
+import sys
+import pypresence.baseclient
 from pypresence import Presence
+
+
+def _win_ipc_path(pipe=None):
+    # pypresence's pipe probing breaks on Python 3.14 (os.path.exists/open on
+    # \\\\?\\pipe\\... fail), so try the pipes directly instead.
+    import os
+    names = [f"discord-ipc-{pipe}"] if pipe is not None else [f"discord-ipc-{i}" for i in range(10)]
+    for name in names:
+        path = "\\\\.\\pipe\\" + name
+        try:
+            if os.path.exists(path) or name in os.listdir("\\\\.\\pipe\\"):
+                return path
+        except OSError:
+            pass
+    return None
+
+
+if sys.platform == "win32":
+    pypresence.baseclient.get_ipc_path = _win_ipc_path
 
 PLUGIN_NAME = "Discord RPC for IDA"
 PLUGIN_HOTKEY = "Ctrl-Alt-D"
