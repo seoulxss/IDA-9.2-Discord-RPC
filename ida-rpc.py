@@ -12,7 +12,7 @@ PLUGIN_COMMENT = "Display IDA status in Discord"
 PLUGIN_HELP = "This plugin updates your Discord status with IDA information"
 PLUGIN_VERSION = "1.1"
 
-CLIENT_ID = "1445787592414199888"
+CLIENT_ID = "1583920979128746056"
 THROTTLE_TIME = 5  # Minimum time between updates in seconds
 
 class DiscordRPCPlugin(ida_idaapi.plugin_t):
@@ -102,7 +102,7 @@ class DiscordRPCPlugin(ida_idaapi.plugin_t):
                     details=f"Analyzing: {file_name}",
                     state=f"Function: {func_name}",
                     large_image="ida_logo",
-                    large_text="IDA Pro 9.2",
+                    large_text="IDA Pro 9.5",
                     start=self.start_time
                 )
                 self.last_update_time = time.time()
